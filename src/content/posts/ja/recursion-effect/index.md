@@ -203,7 +203,17 @@ interpret (Free (RecurseF x k)) = recurse x >>= interpret . k
 
 ## 今日の一曲
 
-<https://www.youtube.com/watch?v=Yvtb2kflZNs>
+<iframe
+  class="youtube-embed"
+  width="560"
+  height="315"
+  src="https://www.youtube-nocookie.com/embed/Yvtb2kflZNs"
+  title="今日の一曲 — YouTube"
+  loading="lazy"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allowfullscreen
+></iframe>
 
 [^monad_open]: 同様の型クラスは，Jon Sterling 先生の [monad-open パッケージ](https://hackage.haskell.org/package/monad-open)でも定義されています．
 
