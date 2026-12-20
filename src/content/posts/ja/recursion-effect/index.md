@@ -194,7 +194,7 @@ interpret (Free (RecurseF x k)) = recurse x >>= interpret . k
 
 開いた再帰を少しずつ変形して，再帰を MTL-style と `Free` モナドの二通りでエフェクトとして表せることを見ました．
 
-実はこの記事は，Conor McBride 先生の [Turing-Completeness Totally Free](https://link.springer.com/chapter/10.1007/978-3-319-19797-5_13) を読んで，内容を自分なりに色々遊んでみた記録です．
+実はこの記事は，Conor McBride 先生の [Turing-Completeness Totally Free](https://link.springer.com/chapter/10.1007/978-3-319-19797-5_13) を読んで，自分なりに色々遊んでみた記録です．
 この論文は，定理証明支援系で一般再帰を扱うために `Free` モナドを使おうという内容です．再帰呼び出しをデータとして記録するだけなので，停止性検査を気にせずに再帰的な計算を記述できます．再帰的な計算の記述と停止性の証明を分離できるぜ！というわけです．さらに，その記述から停止性証明に必要な accessibility predicate を自動生成できて，とてもうれしいです．
 
 次の記事では，この `Free` を使った表現を発展させて，再帰的定義の記述と停止性証明を分離しつつ，コンパイル後にはただの開いた再帰に落ちる construction を作った話をします．
