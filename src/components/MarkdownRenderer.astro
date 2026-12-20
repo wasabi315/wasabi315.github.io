@@ -129,7 +129,7 @@
       overflow-x: auto;
     }
 
-    // remark-link-card styles
+    // remark-link-card-plus styles
 
     // TODO: Move this mixin to a global styles file
     @mixin text-clamp($lines) {
@@ -140,56 +140,104 @@
       text-overflow: ellipsis;
     }
 
-    .rlc-container {
-      display: block;
-      margin: 0 0.5rem 1rem;
-      padding: 1rem 1.25rem;
+    .remark-link-card-plus__container {
+      margin: 0 0 1rem 0;
+    }
+
+    .remark-link-card-plus__card {
+      display: flex;
+      height: 8rem;
+      overflow: hidden;
 
       border: 1px solid var(--fg3);
       border-radius: 0.5rem;
       color: inherit;
       text-decoration: none;
 
-      transition: 0.2s;
-      &:hover {
+      transition: background-color 0.2s;
+      &:hover,
+      &:focus {
         background-color: var(--bg2);
+        text-decoration: none;
+
+        .remark-link-card-plus__title {
+          color: var(--accent);
+        }
       }
     }
 
-    .rlc-title {
+    .remark-link-card-plus__main {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+    }
+
+    .remark-link-card-plus__title {
       font-weight: 600;
-      margin-bottom: 0.5rem;
+      line-height: 1.5;
+      transition: color 0.2s;
 
       @include text-clamp(2);
     }
 
-    .rlc-description {
-      font-size: 0.875rem;
+    .remark-link-card-plus__description {
+      margin-top: 0.25rem;
+      font-size: 0.8125rem;
+      line-height: 1.5;
       color: var(--fg2);
-      margin-bottom: 0.5rem;
 
       @include text-clamp(1);
     }
 
-    .rlc-url-container {
+    .remark-link-card-plus__meta {
       display: flex;
       align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      color: var(--fg2);
     }
 
-    .rlc-favicon {
-      margin-right: 0.5rem;
+    .remark-link-card-plus__favicon {
+      flex-shrink: 0;
       width: 14px;
       height: 14px;
     }
 
-    .rlc-url {
-      font-size: 0.875rem;
+    .remark-link-card-plus__url {
       overflow: hidden;
       white-space: nowrap;
+      text-overflow: ellipsis;
     }
 
-    .rlc-image-container {
-      display: none;
+    .remark-link-card-plus__thumbnail {
+      flex: 0 0 auto;
+      aspect-ratio: 1.91 / 1;
+      height: 100%;
+      border-left: 1px solid var(--fg3);
+    }
+
+    .remark-link-card-plus__image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 600px) {
+      .remark-link-card-plus__card {
+        height: 6.5rem;
+      }
+
+      .remark-link-card-plus__thumbnail {
+        aspect-ratio: 1 / 1;
+      }
+
+      .remark-link-card-plus__description {
+        display: none;
+      }
     }
 
     // remark-github-blockquote-alert styles
