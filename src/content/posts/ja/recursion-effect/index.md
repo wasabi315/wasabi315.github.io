@@ -161,7 +161,7 @@ fibDepthBound = runDepthBound fib'
 data Free f a = Pure a | Free (f (Free f a))
 ```
 
-`Free` の `f` に渡す，再帰の要求を表す `Functor` は，以下の `RecurseF`[^indexed_store_comonad] になります．
+再帰エフェクトを表す `Functor` は，以下の `RecurseF`[^indexed_store_comonad] です．`RecurseF` から生成される `Free` モナドは，`Recurse` のインスタンスになります．
 
 ```haskell
 data RecurseF i o a = RecurseF i (o -> a)
@@ -182,7 +182,7 @@ instance Recurse i o (Free (RecurseF i o)) where
       Pure (r + s)))))
 ```
 
-`Free` モナドなので，`MonadRecurse` インスタンスに解釈できます．
+`Free` モナドなので，任意の `MonadRecurse` インスタンスに解釈できます．
 
 ```haskell
 interpret :: (MonadRecurse i o m) => Free (RecurseF i o) a -> m a
@@ -192,12 +192,12 @@ interpret (Free (RecurseF x k)) = recurse x >>= interpret . k
 
 ## おわりに
 
-開いた再帰を少しずつ変形して，再帰を MTL-style と `Free` モナドの二通りでエフェクトとして表せることを見ました．
+開いた再帰を少しずつ変形して，MTL-style と `Free` モナドの二通りの方法で，再帰をエフェクトとして表せることを見ました．
 
-実はこの記事は，Conor McBride 先生の [Turing-Completeness Totally Free](https://link.springer.com/chapter/10.1007/978-3-319-19797-5_13) を読んで，自分なりに色々遊んでみた記録です．
-この論文は，定理証明支援系で一般再帰を扱うために `Free` モナドを使おうという内容です．再帰呼び出しをデータとして記録するだけなので，停止性検査を気にせずに再帰的な計算を記述できます．再帰的な計算の記述と停止性の証明を分離できるぜ！というわけです．さらに，その記述から停止性証明に必要な accessibility predicate を自動生成できて，とてもうれしいです．
+実はこの記事は，Conor McBride 先生の [Turing-Completeness Totally Free](https://link.springer.com/chapter/10.1007/978-3-319-19797-5_13) を読んで，そのアイデアを自分でも試してみたメモです．
+この論文は，定理証明支援系で一般再帰を扱うために `Free` モナドを使おうという内容です．再帰呼び出しをデータとして記録するだけなので，定義を書く段階では停止性証明を後回しにできます．計算の記述と停止性証明を分離できるぜ！というわけです．さらに，その記述から停止性証明に必要な accessibility predicate を自動生成できて，とてもうれしいです．
 
-次の記事では，この `Free` を使った表現を発展させて，再帰的定義の記述と停止性証明を分離しつつ，コンパイル後にはただの開いた再帰に落ちる construction を作った話をします．
+次の記事では，この `Free` を使った表現を発展させた construction を作った話をします．再帰的定義の記述と停止性証明を分離しつつ，コンパイル後にはただの開いた再帰に落ちる，というものです．
 
 この記事で紹介した Haskell コード全体は [Gist](https://gist.github.com/wasabi315/a3a64061cd6eb5cecca1fbc73e04f3d4) に置いてあります．
 
