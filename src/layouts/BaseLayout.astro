@@ -35,17 +35,23 @@ const [,_lang, ...path] = Astro.url.pathname.split("/");
     <meta name="generator" content={Astro.generator} />
     <slot name="head" />
     <title>{title} :: wasabi315</title>
-    <script
-      type="text/partytown"
-      src="https://www.googletagmanager.com/gtag/js?id=G-BKFJQG08WT"></script>
-    <script type="text/partytown">
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-BKFJQG08WT");
-    </script>
+    {
+      import.meta.env.PROD && (
+        <>
+        <script
+          type="text/partytown"
+          src="https://www.googletagmanager.com/gtag/js?id=G-BKFJQG08WT"></script>
+        <script type="text/partytown">
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag("js", new Date());
+          gtag("config", "G-BKFJQG08WT");
+        </script>
+        </>
+      )
+    }
   </head>
 
   <body>
